@@ -1,0 +1,16 @@
+[project]
+name = "gpu-mon"
+version = "0.1.0"
+description = "GPU monitoring utility for NVIDIA overclocking/undervolting benchmarking"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "click>=8.3.1",
+    "kaleido>=1.2.0",
+    "matplotlib>=3.10.8",
+    "pandas>=2.3.3",
+    "plotly>=6.5.1",
+]
+
+[project.scripts]
+gpu-mon = "gpu_mon.cli:main"
