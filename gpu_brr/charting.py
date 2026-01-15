@@ -1,9 +1,10 @@
-import pandas as pd
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List
+
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 
 class ChartGenerator:
@@ -11,7 +12,7 @@ class ChartGenerator:
         self.output_dir = Path(__file__).parent.parent / "output"
         self.output_dir.mkdir(exist_ok=True)
 
-    def create_chart(self, recording: Dict, output_path: str = None) -> str:
+    def create_chart(self, recording: Dict, output_path: str | None = None) -> str:
         data = recording["data"]
         df = pd.DataFrame(data)
 
@@ -138,7 +139,7 @@ class ChartGenerator:
         return str(output_path)
 
     def compare_recordings(
-        self, recordings: List[Dict], output_path: str = None
+        self, recordings: List[Dict], output_path: str | None = None
     ) -> str:
         fig = make_subplots(
             rows=2,

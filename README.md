@@ -13,7 +13,7 @@ A CLI utility for monitoring and reviewing NVIDIA GPU performance during overclo
 ## Installation
 
 ```bash
-cd gpu-mon
+cd gpu_brr.cli
 uv sync
 ```
 
@@ -24,7 +24,7 @@ uv sync
 Begin recording GPU metrics with a custom name:
 
 ```bash
-uv run gpu-mon start --name <session-name>
+uv run gpu_brr.cli start --name <session-name>
 ```
 
 Options:
@@ -35,10 +35,10 @@ Options:
 Example:
 ```bash
 # Manual stop with Ctrl+C
-uv run gpu-mon start --name default_clock
+uv run gpu_brr.cli start --name default_clock
 
 # Automatic stop after 60 seconds
-uv run gpu-mon start --name stress_test --duration 60 --interval 0.5
+uv run gpu_brr.cli start --name stress_test --duration 60 --interval 0.5
 ```
 
 The utility will display real-time metrics. Run your stress test (FurMark, Unigine Heaven, etc.), then press `Ctrl+C` to stop and save, or let it automatically stop after the specified duration.
@@ -48,7 +48,7 @@ The utility will display real-time metrics. Run your stress test (FurMark, Unigi
 View all saved recording sessions:
 
 ```bash
-uv run gpu-mon list
+uv run gpu_brr.cli list
 ```
 
 ### Review Recording
@@ -56,7 +56,7 @@ uv run gpu-mon list
 Generate an interactive chart for a specific recording:
 
 ```bash
-uv run gpu-mon review --name <session-name>
+uv run gpu_brr.cli review --name <session-name>
 ```
 
 Options:
@@ -70,7 +70,7 @@ The chart will be saved as an HTML file. Open it in your browser to interact wit
 Compare multiple recording sessions side-by-side:
 
 ```bash
-uv run gpu-mon compare --names <session1> --names <session2> [--names <session3>]
+uv run gpu_brr.cli compare --names <session1> --names <session2> [--names <session3>]
 ```
 
 Options:
@@ -79,38 +79,63 @@ Options:
 
 Example:
 ```bash
-uv run gpu-mon compare -n default_clock -n overclocked -n undervolted
+uv run gpu_brr.cli compare -n default_clock -n overclocked -n undervolted
 ```
 
-## Workflow Example
+### FurMark Benchmark
 
+Run a FurMark stress test with automatic GPU monitoring and chart generation:
+
+```bash
+uv run gpu_brr.cli furmark --duration <seconds> --preset <preset> [options]
+```
+
+Options:
+- `--duration, -d`: Benchmark duration in seconds (required)
+- `--width`: Custom width in pixels (requires --height)
+- `--height`: Custom height in pixels (requires --width)
+- `--name, -n`: Recording session name (default: furmark_<timestamp>)
+- `--interval, -i`: Sampling interval in seconds (default: 1.0)
+- `--open-browser/--no-open-browser`: Open chart in browser after completion (default: open)
+- `--fullscreen`: Run FurMark in fullscreen mode
+
+Either `--preset` or both `--width` and `--height` must be specified.
+
+Example:
+```bash
+uv run gpu_brr.cli furmark -d 60 --width 1920 --height 1080 --name furmark_baseline
+```
+
+The command will start FurMark with the specified benchmark duration, simultaneously monitor GPU metrics, save the recording, generate an interactive chart, and open it in your browser.
+
+## Workflow Example
 1. **Baseline recording (60-second stress test):**
    ```bash
-   uv run gpu-mon start --name baseline --duration 60 --interval 0.5
+   uv run gpu_brr.cli start --name baseline --duration 60 --interval 0.5
    # Run stress test for exactly 60 seconds
    ```
 
 2. **Overclocked recording (same duration for consistency):**
    ```bash
    # Apply overclock settings
-   uv run gpu-mon start --name overclocked --duration 60 --interval 0.5
+   uv run gpu_brr.cli start --name overclocked --duration 60 --interval 0.5
    # Run same stress test for 60 seconds
    ```
 
 3. **Undervolted recording:**
    ```bash
    # Apply undervolt settings
-   uv run gpu-mon start --name undervolted --duration 60 --interval 0.5
+   uv run gpu_brr.cli start --name undervolted --duration 60 --interval 0.5
    ```
 
 4. **Compare results:**
    ```bash
-   uv run gpu-mon compare -n baseline -n overclocked -n undervolted
+   uv run gpu_brr.cli compare -n baseline -n overclocked -n undervolted
    ```
 
 ## Data Storage
 
-Recordings are saved as JSON files in `gpu_mon/data/` with the format:
+Recordings are saved as JSON files in `gpu_brr/data/` with the format:
 `<name>_<timestamp>.json`
 
 Charts are saved in the `output/` directory.
@@ -121,6 +146,7 @@ Charts are saved in the `output/` directory.
 - `nvidia-smi` command available
 - Python 3.14+
 - uv package manager
+- FurMark installed (for the `furmark` command)
 
 ## Metrics Collected
 

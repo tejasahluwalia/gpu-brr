@@ -10,6 +10,9 @@ wheels/
 .venv
 
 # Project-specific
-gpu_mon/data/
-gpu_mon/logs/
+gpu_brr/data/
+gpu_brr/logs/
 output/
+
+# Ruff stuff
+.ruff_cache/
