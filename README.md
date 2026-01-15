@@ -1,3 +1,6 @@
+> [!CAUTION]
+> The majority of this code is AI generated and untested. This is a simple tool that I use myself, and have made public for educational purposes.
+
 # GPU Monitor
 
 A CLI utility for monitoring and reviewing NVIDIA GPU performance during overclocking/undervolting benchmarks.
