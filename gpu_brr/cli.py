@@ -33,7 +33,7 @@ def cli():
     type=float,
     help="Maximum recording duration in seconds (optional)",
 )
-def monitor(name: str, interval: float, duration: float):
+def monitor(name: str, interval: float, duration: float | None):
     if duration is not None:
         click.echo(
             f"Starting GPU monitoring for '{name}' with {interval}s interval for {duration}s (approximate)..."

@@ -27,7 +27,8 @@ class ChartGenerator:
             cols=2,
             subplot_titles=[
                 "Power Draw (W)",
-                "Clock Speed (MHz)",
+                "Graphics Clock Speed (MHz)",
+                "Memory Clock Speed (MHz)",
                 "Temperature (°C)",
                 "Fan Speed (%)",
                 "P-State",
@@ -54,8 +55,19 @@ class ChartGenerator:
         fig.add_trace(
             go.Scatter(
                 x=df["time_elapsed"],
-                y=df["clock_speed_mhz"],
-                name="Clock (MHz)",
+                y=df["graphics_clock_speed_mhz"],
+                name="Graphics Clock (MHz)",
+                mode="lines+markers",
+            ),
+            row=1,
+            col=2,
+        )
+
+        fig.add_trace(
+            go.Scatter(
+                x=df["time_elapsed"],
+                y=df["memory_clock_speed_mhz"],
+                name="Memory Clock (MHz)",
                 mode="lines+markers",
             ),
             row=1,
@@ -146,7 +158,8 @@ class ChartGenerator:
             cols=2,
             subplot_titles=[
                 "Power Draw Comparison (W)",
-                "Clock Speed Comparison (MHz)",
+                "Graphics Clock Speed Comparison (MHz)",
+                "Memory Clock Speed Comparison (MHz)",
                 "Temperature Comparison (°C)",
                 "Fan Speed Comparison (%)",
             ],
@@ -182,7 +195,20 @@ class ChartGenerator:
             fig.add_trace(
                 go.Scatter(
                     x=df["time_elapsed"],
-                    y=df["clock_speed_mhz"],
+                    y=df["graphics_clock_speed_mhz"],
+                    name=f"{name} (MHz)",
+                    mode="lines",
+                    line=dict(color=color),
+                    showlegend=False,
+                ),
+                row=1,
+                col=2,
+            )
+
+            fig.add_trace(
+                go.Scatter(
+                    x=df["time_elapsed"],
+                    y=df["memory_clock_speed_mhz"],
                     name=f"{name} (MHz)",
                     mode="lines",
                     line=dict(color=color),
